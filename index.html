@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M3_007_L_utilisation_de_la_messagerie_Gmail_de_Google</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-nuit: #0F172A;
+            --bleu-fonce: #1E293B;
+            --bleu-moyen: #334155;
+            --bleu-clair: #3b82f6;
+            --orange: #f97316;
+            --jaune: #eab308;
+            --rouge: #ef4444;
+            --vert: #22c55e;
+            --creme: #F3EFEA;
+            --ecru: #E2E8F0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bleu-nuit);
+            color: var(--ecru);
+        }
+        .infographic-card {
+            background-color: var(--bleu-fonce);
+            border: 1px solid var(--bleu-moyen);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: var(--bleu-moyen);
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rule-box {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: var(--bleu-clair); }
+        .text-blue { color: var(--bleu-clair); }
+        .border-orange { border-color: var(--orange); }
+        .text-orange { color: var(--orange); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
+        .border-vert { border-color: var(--vert); }
+        .text-vert { color: var(--vert); }
+
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: var(--bleu-moyen);
+            color: #cbd5e1;
+            border: 1px solid var(--bleu-moyen);
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+            border-color: currentColor;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: var(--bleu-fonce);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
+        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        
+        .action-button {
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        textarea.atelier-input {
+             width: 100%;
+             min-height: 150px;
+             background-color: var(--bleu-moyen);
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.75rem;
+             color: var(--creme);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Guide de Maîtrise de la Messagerie Gmail</h1>
+            <p class="text-lg text-slate-400 mt-2">De la prise en main à l'expertise, optimisez votre communication et votre productivité.</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: Prise en Main et Interface -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🚀</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Module 1 : Prise en Main et Interface</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'prise-en-main-strategie')">Les Fondamentaux</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'prise-en-main-quiz')">Quiz des Bases</button>
+                    </div>
+
+                    <div id="prise-en-main-strategie" class="tab-panel active">
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Décryptage de l'Interface</h3>
+                            <p class="text-slate-300">L'interface de Gmail est conçue pour l'efficacité. En voici les 4 zones clés à maîtriser :</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Menu Principal (gauche) :</strong> Votre centre de navigation. Contient "Nouveau message", vos dossiers (Boîte de réception, Envoyés...), vos libellés (catégories) et l'accès à Chat/Spaces/Meet.</li>
+                                <li><strong>Zone de recherche (haut) :</strong> Votre meilleur allié. Ne cherchez plus un e-mail manuellement, utilisez des mots-clés, des expéditeurs ou les opérateurs de recherche avancée.</li>
+                                <li><strong>Liste des e-mails (centre) :</strong> La vue de vos conversations. Personnalisez la densité d'affichage dans les paramètres pour voir plus ou moins d'informations.</li>
+                                <li><strong>Panneau latéral (droite) :</strong> Votre hub de productivité. Accès rapide à Google Agenda, Keep (notes), Tasks (tâches) et d'autres applications.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div id="prise-en-main-quiz" class="tab-panel">
+                         <div class="quiz-question">
+                            <p>1. Pour retrouver rapidement un e-mail envoyé par "Jean Dupont" contenant une facture, quelle est la recherche la plus efficace ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-interface" value="a"> Faire défiler manuellement la boîte de réception.</label>
+                                <label><input type="radio" name="q1-interface" value="b"> Taper "from:jean.dupont facture" dans la barre de recherche.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-interface', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Communication Efficace -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">✉️</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Module 2 : La Communication Efficace</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'com-strategie')">Bonnes Pratiques</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'com-atelier')">Atelier : L'E-mail Professionnel</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'com-quiz')">Quiz Pratique</button>
+                    </div>
+                    
+                    <div id="com-strategie" class="tab-panel active">
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">Les Règles d'Or de l'E-mail Professionnel</h3>
+                             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Objet Clair et Concis :</strong> Le destinataire doit comprendre le sujet avant même d'ouvrir l'e-mail. Ex: "Compte Rendu Réunion Projet X - 28/09".</li>
+                                <li><strong>Cc vs Cci :</strong> Utilisez "Cc" (Copie Carbone) pour informer des personnes qui ne sont pas les destinataires principaux. Utilisez "Cci" (Copie Carbone Invisible) pour informer quelqu'un discrètement, sans que les autres destinataires ne le voient.</li>
+                                <li><strong>Pièces Jointes :</strong> Préférez l'envoi de liens Google Drive pour les fichiers volumineux. C'est plus sécurisé et évite de saturer les boîtes mail.</li>
+                                <li><strong>Signature Professionnelle :</strong> Configurez une signature automatique avec votre nom, votre poste, votre entreprise et vos coordonnées. C'est votre carte de visite numérique.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="com-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Rédiger un e-mail de suivi de projet</h3>
+                        <p class="text-slate-400 text-sm">Vous devez demander à un collègue où il en est sur une tâche. Rédigez un e-mail court, clair et professionnel.</p>
+                        <textarea id="atelier-com" class="atelier-input mt-4" placeholder="Votre e-mail ici..."></textarea>
+                        <button class="action-button mt-4 bg-orange-500 hover:bg-orange-400" onclick="checkComRedaction()">Voir un exemple de correction</button>
+                        <div id="com-feedback" class="quiz-feedback mt-2"></div>
+                    </div>
+                     <div id="com-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Vous envoyez un e-mail à votre client et vous souhaitez que votre manager soit informé sans que le client le sache. Vous mettez l'adresse de votre manager en :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-com" value="a"> Cc (Copie Carbone)</label>
+                                <label><input type="radio" name="q1-com" value="b"> Cci (Copie Carbone Invisible)</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-com', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Section 3: Organisation Optimale -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🗂️</div>
+                        <h2 class="text-xl font-semibold text-vert-400">Module 3 : L'Organisation Optimale ("Inbox Zero")</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--vert); border-color: var(--vert);" onclick="showPanel(event, 'orga-strategie')">Libellés et Filtres</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'orga-atelier')">Atelier : Automatisation</button>
+                    </div>
+                    <div id="orga-strategie" class="tab-panel active">
+                         <div class="rule-box border-vert">
+                            <h3 class="rule-title text-vert-300">La Méthode Libellés + Filtres</h3>
+                            <p class="text-slate-300">Arrêtez de classer vos e-mails dans des dossiers. Utilisez la puissance des libellés (étiquettes) et automatisez tout avec les filtres.</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                               <li><strong>Les Libellés :</strong> Ce sont des étiquettes que vous pouvez appliquer à vos e-mails. Un e-mail peut avoir PLUSIEURS libellés (contrairement à un dossier unique). Ex: "Projet Alpha", "Urgent", "Facturation".</li>
+                               <li><strong>Les Filtres :</strong> Ce sont des règles automatiques. Vous pouvez dire à Gmail : "Si un e-mail vient de 'facturation@societe.com', applique-lui automatiquement le libellé 'Facturation' et archive-le (il ne pollue plus votre boîte de réception !)". C'est la clé de l'automatisation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="orga-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Créer votre premier filtre intelligent</h3>
+                        <p class="text-slate-400 text-sm">Vous recevez beaucoup de newsletters. Créez un filtre pour qu'elles soient automatiquement étiquetées "Newsletters" et qu'elles n'apparaissent pas dans votre boîte de réception principale.</p>
+                         <ol class="list-decimal list-inside text-slate-300 space-y-2 mt-4">
+                            <li>Allez dans les <span class="font-bold">Paramètres</span> (roue crantée) > Voir tous les paramètres.</li>
+                            <li>Cliquez sur l'onglet <span class="font-bold">"Filtres et adresses bloquées"</span>.</li>
+                            <li>Cliquez sur <span class="font-bold">"Créer un filtre"</span>.</li>
+                            <li>Dans le champ "Contient les mots", tapez <span class="font-mono text-sm bg-slate-700 p-1 rounded">"se désabonner" OR "unsubscribe"</span>. C'est une astuce pour cibler la plupart des newsletters.</li>
+                            <li>Cliquez sur "Créer un filtre".</li>
+                            <li>Cochez les cases : <span class="font-bold">"Ne pas afficher dans la boîte de réception (Archiver)"</span> et <span class="font-bold">"Appliquer le libellé"</span>. Choisissez ou créez le libellé "Newsletters".</li>
+                            <li>Cliquez sur "Créer le filtre". Et voilà, votre boîte est plus propre !</li>
+                         </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Quiz Final -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🏆</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Quiz Final de Maîtrise</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content open" style="max-height: fit-content;">
+                    <p class="text-slate-300 pt-4">Vous avez toutes les clés en main. Prouvez votre expertise Gmail !</p>
+                    <div class="tab-panel active">
+                        <div class="quiz-question">
+                            <p>1. Quelle est la principale différence entre un libellé et un dossier classique ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-final" value="a"> Un e-mail ne peut avoir qu'un seul libellé.</label>
+                                <label><input type="radio" name="q1-final" value="b"> Un e-mail peut avoir plusieurs libellés, mais ne peut être que dans un seul dossier.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Pour programmer l'envoi d'un e-mail à une date ultérieure, vous devez :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-final" value="a"> Cliquer sur la flèche à côté du bouton "Envoyer" et choisir "Programmer l'envoi".</label>
+                                <label><input type="radio" name="q2-final" value="b"> L'enregistrer en brouillon et mettre un rappel dans votre agenda.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>3. Un e-mail vous semble suspect (phishing). Quelle est la meilleure action ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-final" value="a"> Cliquer sur les liens pour vérifier s'ils sont légitimes.</label>
+                                <label><input type="radio" name="q3-final" value="b"> Le signaler comme phishing via le menu "..." et le supprimer sans cliquer sur aucun lien.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. L'objectif des filtres dans Gmail est principalement de :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-final" value="a"> Supprimer les e-mails indésirables.</label>
+                                <label><input type="radio" name="q4-final" value="b"> Automatiser le tri et l'organisation de vos e-mails entrants.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500 mt-4" onclick="checkQuiz(this, [{'name': 'q1-final', 'answer': 'b'}, {'name': 'q2-final', 'answer': 'a'}, {'name': 'q3-final', 'answer': 'b'}, {'name': 'q4-final', 'answer': 'b'}])">Valider mon expertise</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                if (item !== content) {
+                    item.style.maxHeight = null;
+                    item.classList.remove('open');
+                    item.previousElementSibling.querySelector('.icon').classList.remove('open');
+                }
+            });
+            if (!isOpen || content.style.maxHeight === '0px') {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            } else {
+                content.style.maxHeight = null;
+                content.classList.remove('open');
+                icon.classList.remove('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = 'var(--bleu-moyen)';
+                b.style.borderColor = 'var(--bleu-moyen)';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'prise-en-main': 'var(--bleu-clair)', 'com': 'var(--orange)', 'orga': 'var(--vert)'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            button.style.borderColor = activeColor;
+
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkComRedaction() {
+            const feedback = document.getElementById('com-feedback');
+            feedback.innerHTML = `<strong>Exemple de correction :</strong><br>
+            <strong>Objet :</strong> Point sur la tâche X - Projet Alpha<br><br>
+            Bonjour [Prénom],<br><br>
+            J'espère que tu vas bien.<br><br>
+            Pourrais-tu me faire un rapide retour sur ton avancement concernant la tâche X, s'il te plaît ?<br><br>
+            N'hésite pas si tu as besoin d'aide.<br><br>
+            Bonne journée,<br>
+            [Votre Prénom]`;
+            feedback.className = 'quiz-feedback feedback-correct';
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+                
+                if (!selectedValue) {
+                     feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
+                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     return;
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨ Vous êtes sur la voie de la maîtrise !';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. C\'est une notion importante, n\'hésitez pas à relire le module.';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
